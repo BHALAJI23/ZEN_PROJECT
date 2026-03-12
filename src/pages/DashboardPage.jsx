@@ -6,10 +6,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { pageVariants, staggerContainer, staggerItem, HoverCard } from '../utils/animations';
 import { ExternalLink, Copy, Check, Trash2, LayoutDashboard, Plus, Loader2 } from 'lucide-react';
 
+import { API_BASE_URL } from '../config';
+
 function SiteCard({ site, onDelete }) {
   const [deleting, setDeleting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const fullUrl = `${window.location.origin}${site.siteUrl}`;
+  
+  const fullUrl = `${API_BASE_URL}${site.siteUrl}`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(fullUrl);
@@ -58,7 +61,7 @@ function SiteCard({ site, onDelete }) {
 
         <div className="flex justify-between items-center pt-5 border-t border-stone-50">
           <a
-            href={site.siteUrl}
+            href={fullUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-stone-600 hover:text-rose-600 transition-colors"

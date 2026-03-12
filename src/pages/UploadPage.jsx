@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { siteService } from '../services/siteService';
 import { motion, AnimatePresence } from 'framer-motion';
 import { pageVariants, HoverCard } from '../utils/animations';
-import { UploadCloud, X, Loader2, Link2, CheckCircle2, ChevronRight } from 'lucide-react';
+import { UploadCloud, X, Loader2, Link2, CheckCircle2, ChevronRight, Archive } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function UploadPage() {
   const [projectName, setProjectName] = useState('');
@@ -45,9 +46,10 @@ export default function UploadPage() {
     setProgress(0);
     setError('');
     
+// ... Inside component ...
     try {
       const res = await siteService.uploadSite({ projectName: projectName.trim(), file }, setProgress);
-      setSuccessUrl(`${window.location.origin}${res.data.siteUrl}`);
+      setSuccessUrl(`${API_BASE_URL}${res.data.siteUrl}`);
     } catch (err) {
       setError(err.response?.data?.message || 'Deployment failed. Please try again later.');
       setUploading(false);

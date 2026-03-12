@@ -3,6 +3,7 @@ import { siteService } from '../services/siteService';
 import { motion, AnimatePresence } from 'framer-motion';
 import { pageVariants, staggerContainer, staggerItem, HoverCard } from '../utils/animations';
 import { Search, Globe2, ArrowRight, Loader2, Compass } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function ExplorePage() {
   const [sites, setSites] = useState([]);
@@ -85,11 +86,13 @@ export default function ExplorePage() {
           animate="show" 
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
+// ... inside the component ...
           <AnimatePresence mode="popLayout">
-            {filtered.map((site) => (
+            {filtered.map((site) => {
+              return (
               <motion.div key={site.id} variants={staggerItem} layout>
                 <a
-                  href={site.siteUrl}
+                  href={`${API_BASE_URL}${site.siteUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block h-full group outline-none"
@@ -124,7 +127,8 @@ export default function ExplorePage() {
                   </HoverCard>
                 </a>
               </motion.div>
-            ))}
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       )}
