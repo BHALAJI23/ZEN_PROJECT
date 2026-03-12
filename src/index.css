@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply antialiased text-stone-900 bg-[#FFF9F2] dark:bg-stone-950 dark:text-stone-100;
+  }
+}
